@@ -1,0 +1,13 @@
+{
+  "total_requests": 10000,
+  "concurrent_goroutines": 50,
+  "total_duration_seconds": 0.005203833,
+  "throughput_req_per_sec": 1921660.4376043582,
+  "latency_p50_us": 0.833,
+  "latency_p95_us": 100,
+  "latency_p99_us": 402.792,
+  "circuit_trips_handled": 1,
+  "failover_hops_handled": 500,
+  "failover_p50_us": 0.375,
+  "generated_at": "2026-11-18T23:06:38Z"
+}
