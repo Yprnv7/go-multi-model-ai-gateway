@@ -4,6 +4,7 @@ import (
 	"context"
 	"encoding/json"
 	"fmt"
+	"log"
 	"net/http"
 	"time"
 
@@ -68,7 +69,8 @@ func (s *Server) handleCompletions(w http.ResponseWriter, r *http.Request) {
 
 	var req models.ChatCompletionRequest
 	if err := json.NewDecoder(r.Body).Decode(&req); err != nil {
-		http.Error(w, fmt.Sprintf("Invalid JSON body: %v", err), http.StatusBadRequest)
+		log.Printf("[ERROR] Invalid JSON body: %v", err)
+		http.Error(w, "Invalid JSON body", http.StatusBadRequest)
 		return
 	}
 
@@ -86,7 +88,8 @@ func (s *Server) handleCompletions(w http.ResponseWriter, r *http.Request) {
 			http.Error(w, err.Error(), http.StatusTooManyRequests)
 			return
 		}
-		http.Error(w, fmt.Sprintf("Gateway routing failure: %v", err), http.StatusBadGateway)
+		log.Printf("[ERROR] Gateway routing failure: %v", err)
+		http.Error(w, "Gateway routing failure", http.StatusBadGateway)
 		return
 	}
 
