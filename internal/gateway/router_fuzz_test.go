@@ -28,7 +28,9 @@ func FuzzMultiModelRouter(f *testing.F) {
 						return nil, errors.New("primary unavailable")
 					}
 					return &models.ChatCompletionResponse{
-						Content: req.Prompt,
+						Choices: []models.ChatChoice{
+							{Index: 0, Message: models.ChatMessage{Role: "assistant", Content: req.Messages[0].Content}},
+						},
 					}, nil
 				},
 			},
@@ -40,7 +42,9 @@ func FuzzMultiModelRouter(f *testing.F) {
 						return nil, errors.New("secondary unavailable")
 					}
 					return &models.ChatCompletionResponse{
-						Content: req.Prompt,
+						Choices: []models.ChatChoice{
+							{Index: 0, Message: models.ChatMessage{Role: "assistant", Content: req.Messages[0].Content}},
+						},
 					}, nil
 				},
 			},
@@ -48,7 +52,7 @@ func FuzzMultiModelRouter(f *testing.F) {
 
 		req := &models.ChatCompletionRequest{
 			TenantID: tenantID,
-			Prompt:   prompt,
+			Messages: []models.ChatMessage{{Role: "user", Content: prompt}},
 		}
 		resp, err := router.RouteRequest(context.Background(), req)
 		if !failPrimary && (err != nil || resp == nil || resp.ProviderUsed != "primary") {
